@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Smart Management NGO - Empowering Communities Through Smart Management. Education, Healthcare, Women's Empowerment, Environmental Sustainability."/>
+  <meta name="keywords" content="NGO, charity, donate, volunteers, education, healthcare, community development"/>
+  <title>Smart Management NGO | Empowering Communities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --green: #2E7D32;
+      --green-light: #4CAF50;
+      --green-pale: #E8F5E9;
+      --orange: #E65100;
+      --orange-light: #FF6F00;
+      --orange-pale: #FFF3E0;
+      --dark: #1A1A2E;
+      --dark2: #2d2d2d;
+      --gray: #6B7280;
+      --light: #F8FAF8;
+      --white: #ffffff;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      --shadow: 0 8px 32px rgba(0,0,0,0.10);
+      --shadow-hover: 0 16px 48px rgba(0,0,0,0.18);
+      --radius: 16px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--dark2); background: var(--white); overflow-x:hidden; }
+
+    /* ─── NAVBAR ─────────────────────────────────── */
+    #navbar {
+      position: fixed; top:0; width:100%; z-index:1000;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      transition: var(--transition);
+    }
+    #navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.14); }
+    .navbar-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .brand-icon {
+      width:40px; height:40px; background: linear-gradient(135deg,var(--green),var(--green-light));
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      font-size:20px; color:#fff; font-weight:800; letter-spacing:-1px;
+    }
+    .brand-text { font-family: var(--font-display); font-size:1.2rem; color:var(--dark); line-height:1.1; }
+    .brand-text span { display:block; font-size:0.65rem; font-family:var(--font-body); color:var(--green); font-weight:600; letter-spacing:1.5px; text-transform:uppercase; }
+    .nav-link { font-weight:500; font-size:0.88rem; color:var(--dark2)!important; padding:6px 14px!important; border-radius:8px; transition:var(--transition); letter-spacing:0.3px; }
+    .nav-link:hover { color:var(--green)!important; background:var(--green-pale); }
+    .nav-link.active { color:var(--green)!important; }
+    .btn-donate-nav {
+      background: linear-gradient(135deg,var(--orange),var(--orange-light));
+      color:#fff!important; border-radius:25px!important; padding:8px 22px!important;
+      font-weight:600; font-size:0.85rem; letter-spacing:0.5px;
+      box-shadow: 0 4px 15px rgba(230,81,0,0.35); transition:var(--transition);
+    }
+    .btn-donate-nav:hover { transform:translateY(-2px); box-shadow:0 6px 25px rgba(230,81,0,0.45); background:linear-gradient(135deg,var(--orange-light),var(--orange))!important; }
+    .navbar-toggler { border:none; padding:4px 8px; }
+    .navbar-toggler:focus { box-shadow:none; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--dark); margin:5px 0; border-radius:2px; transition:var(--transition); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    #hero {
+      height:100vh; min-height:680px; position:relative; display:flex; align-items:center;
+      background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1920&q=85&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(15,35,15,0.82) 0%, rgba(30,60,30,0.65) 60%, rgba(0,0,0,0.40) 100%);
+    }
+    .hero-content { position:relative; z-index:2; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(76,175,80,0.2); border:1px solid rgba(76,175,80,0.5);
+      color:#A5D6A7; font-size:0.8rem; font-weight:600; letter-spacing:2px;
+      text-transform:uppercase; padding:7px 16px; border-radius:25px; margin-bottom:24px;
+    }
+    .hero-eyebrow i { font-size:0.75rem; }
+    .hero-title { font-family:var(--font-display); font-size:clamp(2.4rem,5vw,4rem); font-weight:800; color:#fff; line-height:1.15; margin-bottom:20px; }
+    .hero-title .accent { color:#66BB6A; }
+    .hero-subtitle { font-size:1.1rem; color:rgba(255,255,255,0.82); max-width:550px; line-height:1.75; margin-bottom:38px; }
+    .btn-hero-primary {
+      background: linear-gradient(135deg,var(--orange),var(--orange-light));
+      color:#fff; border:none; padding:14px 34px; border-radius:30px;
+      font-weight:700; font-size:0.95rem; letter-spacing:0.5px;
+      box-shadow:0 6px 25px rgba(230,81,0,0.45); transition:var(--transition); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-hero-primary:hover { transform:translateY(-3px); box-shadow:0 10px 35px rgba(230,81,0,0.55); color:#fff; }
+    .btn-hero-outline {
+      background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.7);
+      padding:12px 32px; border-radius:30px; font-weight:600; font-size:0.95rem;
+      transition:var(--transition); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-hero-outline:hover { background:rgba(255,255,255,0.12); border-color:#fff; color:#fff; transform:translateY(-3px); }
+    .hero-stats { display:flex; gap:40px; margin-top:52px; }
+    .hero-stat-num { font-family:var(--font-display); font-size:2rem; font-weight:800; color:#66BB6A; }
+    .hero-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:1.5px; }
+    .hero-scroll { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); z-index:2; }
+    .scroll-dot { width:28px; height:44px; border:2px solid rgba(255,255,255,0.5); border-radius:14px; display:flex; justify-content:center; padding-top:6px; }
+    .scroll-dot::after { content:''; width:4px; height:8px; background:#fff; border-radius:2px; animation:scrollDown 1.6s infinite; }
+    @keyframes scrollDown { 0%,100%{opacity:1;transform:translateY(0)} 50%{opacity:0;transform:translateY(10px)} }
+
+    /* ─── SECTION COMMON ──────────────────────────── */
+    .section-pad { padding:90px 0; }
+    .section-eyebrow { font-size:0.78rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--orange); margin-bottom:10px; display:block; }
+    .section-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; color:var(--dark); line-height:1.2; margin-bottom:16px; }
+    .section-title .g { color:var(--green); }
+    .section-lead { color:var(--gray); font-size:1.05rem; line-height:1.8; max-width:600px; }
+    .divider-line { width:52px; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--green),var(--orange)); margin:18px 0; }
+    .divider-line.center { margin:18px auto; }
+
+    /* ─── IMPACT CARDS ────────────────────────────── */
+    #impact { background:var(--dark); padding:0; }
+    .impact-grid { display:grid; grid-template-columns:repeat(3,1fr); min-height:380px; }
+    .impact-card {
+      position:relative; overflow:hidden; cursor:pointer;
+      background-size:cover; background-position:center;
+    }
+    .impact-card::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(180deg,transparent 30%,rgba(0,0,0,0.85) 100%);
+      transition:var(--transition);
+    }
+    .impact-card:hover::before { background:linear-gradient(180deg,rgba(0,0,0,0.3) 0%,rgba(0,0,0,0.88) 100%); }
+    .impact-card-body {
+      position:absolute; bottom:0; left:0; right:0; padding:32px 28px;
+      transform:translateY(10px); transition:var(--transition);
+    }
+    .impact-card:hover .impact-card-body { transform:translateY(0); }
+    .impact-badge {
+      display:inline-block; background:var(--orange); color:#fff;
+      font-size:0.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+      padding:4px 12px; border-radius:20px; margin-bottom:10px;
+    }
+    .impact-card-title { font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#fff; margin-bottom:8px; }
+    .impact-card-text { color:rgba(255,255,255,0.78); font-size:0.88rem; line-height:1.65; opacity:0; transition:var(--transition); max-height:0; overflow:hidden; }
+    .impact-card:hover .impact-card-text { opacity:1; max-height:80px; }
+    .impact-btn {
+      display:inline-flex; align-items:center; gap:6px; color:#66BB6A;
+      font-weight:600; font-size:0.85rem; text-decoration:none; margin-top:12px;
+      opacity:0; transition:var(--transition); transform:translateY(8px);
+    }
+    .impact-card:hover .impact-btn { opacity:1; transform:translateY(0); }
+
+    /* ─── ABOUT ──────────────────────────────────── */
+    #about { background:var(--light); }
+    .about-img-wrap { position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-hover); }
+    .about-img-wrap img { width:100%; height:480px; object-fit:cover; display:block; }
+    .about-badge {
+      position:absolute; bottom:24px; left:24px;
+      background:var(--white); border-radius:12px; padding:16px 20px;
+      display:flex; align-items:center; gap:14px; box-shadow:var(--shadow);
+    }
+    .about-badge-icon { width:44px; height:44px; background:linear-gradient(135deg,var(--green),var(--green-light)); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.1rem; flex-shrink:0; }
+    .about-badge-text strong { display:block; font-size:1.1rem; font-weight:800; color:var(--dark); }
+    .about-badge-text span { font-size:0.78rem; color:var(--gray); }
+    .about-list { list-style:none; padding:0; }
+    .about-list li { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid #eee; font-size:0.92rem; color:var(--dark2); line-height:1.6; }
+    .about-list li:last-child { border:none; }
+    .about-list li i { color:var(--green); margin-top:3px; font-size:0.9rem; flex-shrink:0; }
+
+    /* ─── PROGRAMS ───────────────────────────────── */
+    #programs { background:var(--white); }
+    .program-card {
+      background:var(--white); border-radius:var(--radius); overflow:hidden;
+      box-shadow:var(--shadow); transition:var(--transition); height:100%;
+      border:1px solid #f0f0f0;
+    }
+    .program-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); }
+    .program-img { width:100%; height:210px; object-fit:cover; display:block; transition:var(--transition); }
+    .program-card:hover .program-img { transform:scale(1.05); }
+    .program-img-wrap { overflow:hidden; }
+    .program-body { padding:22px 24px; }
+    .program-tag { font-size:0.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--orange); margin-bottom:8px; display:block; }
+    .program-title { font-family:var(--font-display); font-size:1.2rem; font-weight:800; color:var(--dark); margin-bottom:10px; }
+    .program-text { color:var(--gray); font-size:0.88rem; line-height:1.7; margin-bottom:18px; }
+    .btn-learn {
+      display:inline-flex; align-items:center; gap:6px; color:var(--green);
+      font-weight:600; font-size:0.85rem; text-decoration:none; border:2px solid var(--green);
+      padding:7px 18px; border-radius:20px; transition:var(--transition);
+    }
+    .btn-learn:hover { background:var(--green); color:#fff; }
+
+    /* ─── STATS ──────────────────────────────────── */
+    #stats {
+      position:relative;
+      background: url('https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=1920&q=80&auto=format&fit=crop') center/cover fixed no-repeat;
+      padding:100px 0;
+    }
+    #stats::before { content:''; position:absolute; inset:0; background:rgba(18,50,18,0.88); }
+    .stat-card { text-align:center; position:relative; z-index:2; padding:24px 16px; }
+    .stat-number { font-family:var(--font-display); font-size:clamp(2.5rem,5vw,3.8rem); font-weight:800; color:var(--orange-light); line-height:1; margin-bottom:8px; }
+    .stat-plus { color:#66BB6A; }
+    .stat-label { font-size:0.85rem; color:rgba(255,255,255,0.78); letter-spacing:2px; text-transform:uppercase; font-weight:500; }
+    .stat-divider { width:1px; height:80px; background:rgba(255,255,255,0.18); margin:auto; }
+
+    /* ─── VOLUNTEER CTA ──────────────────────────── */
+    #volunteer-cta {
+      position:relative;
+      background: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1920&q=80&auto=format&fit=crop') center/cover no-repeat;
+      padding:110px 0;
+    }
+    #volunteer-cta::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(18,60,18,0.90),rgba(45,120,45,0.75)); }
+    .vol-content { position:relative; z-index:2; text-align:center; }
+    .vol-eyebrow { display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.35); color:rgba(255,255,255,0.9); font-size:0.78rem; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; padding:7px 18px; border-radius:25px; margin-bottom:18px; }
+    .vol-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3.2rem); font-weight:800; color:#fff; margin-bottom:18px; }
+    .vol-subtitle { color:rgba(255,255,255,0.82); font-size:1.05rem; max-width:560px; margin:0 auto 36px; line-height:1.8; }
+    .btn-join {
+      background:#fff; color:var(--green); font-weight:700; font-size:1rem;
+      padding:14px 42px; border-radius:30px; text-decoration:none;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow:0 6px 30px rgba(0,0,0,0.2); transition:var(--transition);
+    }
+    .btn-join:hover { background:var(--orange); color:#fff; transform:translateY(-3px); box-shadow:0 10px 40px rgba(230,81,0,0.4); }
+
+    /* ─── PROJECTS ───────────────────────────────── */
+    #projects { background:var(--light); }
+    .project-card { position:relative; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:var(--transition); cursor:pointer; }
+    .project-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+    .project-img { width:100%; height:230px; object-fit:cover; display:block; transition:var(--transition); }
+    .project-card:hover .project-img { transform:scale(1.06); }
+    .project-img-wrap { overflow:hidden; }
+    .project-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,0.80) 100%);
+      display:flex; flex-direction:column; justify-content:flex-end; padding:22px;
+    }
+    .project-cat { font-size:0.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--orange-light); margin-bottom:5px; display:block; }
+    .project-name { font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#fff; line-height:1.3; }
+
+    /* ─── GALLERY ─────────────────────────────────── */
+    #gallery { background:var(--white); }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:repeat(3,180px);
+      gap:12px;
+    }
+    .gallery-item { border-radius:12px; overflow:hidden; cursor:pointer; position:relative; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:var(--transition); }
+    .gallery-item:hover img { transform:scale(1.08); }
+    .gallery-item::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0); transition:var(--transition); }
+    .gallery-item:hover::after { background:rgba(46,125,50,0.25); }
+    .g-wide { grid-column:span 2; }
+    .g-tall { grid-row:span 2; }
+
+    /* ─── TESTIMONIALS ───────────────────────────── */
+    #testimonials { background:var(--light); }
+    .testi-card {
+      background:var(--white); border-radius:var(--radius); padding:36px;
+      box-shadow:var(--shadow); position:relative; border-left:4px solid var(--green);
+    }
+    .testi-quote { font-size:2.5rem; color:var(--green); line-height:1; margin-bottom:12px; font-family:serif; }
+    .testi-text { font-size:1rem; color:var(--dark2); line-height:1.8; font-style:italic; margin-bottom:22px; }
+    .testi-author { display:flex; align-items:center; gap:14px; }
+    .testi-avatar { width:50px; height:50px; border-radius:50%; object-fit:cover; border:3px solid var(--green-pale); }
+    .testi-name { font-weight:700; color:var(--dark); font-size:0.92rem; }
+    .testi-role { font-size:0.78rem; color:var(--orange); font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+    .testi-stars { color:#FFB300; font-size:0.85rem; margin-bottom:4px; }
+    .testi-nav { display:flex; gap:10px; justify-content:center; margin-top:32px; }
+    .testi-dot { width:8px; height:8px; border-radius:50%; background:#ddd; border:none; cursor:pointer; transition:var(--transition); padding:0; }
+    .testi-dot.active { background:var(--green); width:24px; border-radius:4px; }
+
+    /* ─── DONATION ───────────────────────────────── */
+    #donate { background:var(--white); }
+    .donate-wrap { background:linear-gradient(135deg,var(--green),#1B5E20); border-radius:20px; overflow:hidden; }
+    .donate-left { padding:52px 48px; color:#fff; }
+    .donate-title { font-family:var(--font-display); font-size:2.2rem; font-weight:800; margin-bottom:14px; }
+    .donate-text { color:rgba(255,255,255,0.82); font-size:1rem; line-height:1.8; margin-bottom:28px; }
+    .donate-trust { display:flex; align-items:center; gap:10px; color:rgba(255,255,255,0.7); font-size:0.82rem; }
+    .donate-trust i { color:#A5D6A7; }
+    .donate-right { background:var(--white); padding:48px 42px; }
+    .donate-right h4 { font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:var(--dark); margin-bottom:22px; }
+    .amount-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+    .amount-btn {
+      padding:12px; border:2px solid #e5e7eb; border-radius:10px; background:#fff;
+      font-weight:700; font-size:1rem; color:var(--dark2); cursor:pointer; transition:var(--transition);
+    }
+    .amount-btn:hover, .amount-btn.selected { border-color:var(--green); background:var(--green-pale); color:var(--green); }
+    .custom-amount { width:100%; padding:12px 16px; border:2px solid #e5e7eb; border-radius:10px; font-size:1rem; color:var(--dark2); transition:var(--transition); margin-bottom:18px; }
+    .custom-amount:focus { outline:none; border-color:var(--green); }
+    .btn-donate-main {
+      width:100%; background:linear-gradient(135deg,var(--orange),var(--orange-light));
+      color:#fff; border:none; padding:16px; border-radius:12px;
+      font-weight:700; font-size:1.05rem; cursor:pointer; transition:var(--transition);
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .btn-donate-main:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(230,81,0,0.4); }
+    .secure-note { text-align:center; font-size:0.78rem; color:var(--gray); margin-top:12px; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+    /* ─── CONTACT ─────────────────────────────────── */
+    #contact { background:var(--light); }
+    .contact-info-card { background:linear-gradient(135deg,var(--green),#1B5E20); border-radius:var(--radius); padding:40px 36px; color:#fff; height:100%; }
+    .contact-info-card h3 { font-family:var(--font-display); font-size:1.8rem; font-weight:800; margin-bottom:12px; }
+    .contact-info-card p { color:rgba(255,255,255,0.82); font-size:0.92rem; line-height:1.75; margin-bottom:30px; }
+    .contact-item { display:flex; align-items:flex-start; gap:14px; margin-bottom:22px; }
+    .contact-icon { width:42px; height:42px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1rem; }
+    .contact-item-text strong { display:block; font-size:0.82rem; text-transform:uppercase; letter-spacing:1.5px; color:rgba(255,255,255,0.65); margin-bottom:3px; }
+    .contact-item-text span { font-size:0.92rem; color:rgba(255,255,255,0.9); }
+    .social-icons { display:flex; gap:12px; margin-top:28px; }
+    .social-icons a {
+      width:38px; height:38px; background:rgba(255,255,255,0.15); border-radius:9px;
+      display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.9rem;
+      transition:var(--transition); text-decoration:none;
+    }
+    .social-icons a:hover { background:var(--orange); transform:translateY(-2px); }
+    .contact-form-card { background:var(--white); border-radius:var(--radius); padding:42px 38px; box-shadow:var(--shadow); }
+    .contact-form-card h3 { font-family:var(--font-display); font-size:1.6rem; font-weight:800; color:var(--dark); margin-bottom:22px; }
+    .form-field { margin-bottom:18px; }
+    .form-field label { display:block; font-size:0.82rem; font-weight:600; color:var(--dark2); margin-bottom:6px; letter-spacing:0.3px; }
+    .form-field input, .form-field textarea, .form-field select {
+      width:100%; padding:12px 16px; border:2px solid #e5e7eb; border-radius:10px;
+      font-size:0.92rem; color:var(--dark2); transition:var(--transition); background:#fff; font-family:var(--font-body);
+    }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(76,175,80,0.12); }
+    .form-field textarea { resize:vertical; min-height:110px; }
+    .btn-send {
+      background:linear-gradient(135deg,var(--green),var(--green-light));
+      color:#fff; border:none; padding:13px 36px; border-radius:25px;
+      font-weight:700; font-size:0.95rem; cursor:pointer; transition:var(--transition);
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-send:hover { transform:translateY(-2px); box-shadow:0 6px 25px rgba(76,175,80,0.4); }
+    .map-wrap { border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); margin-top:28px; }
+    .map-wrap iframe { width:100%; height:280px; border:none; display:block; }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    #footer { background:var(--dark); color:rgba(255,255,255,0.75); }
+    .footer-top { padding:64px 0 40px; }
+    .footer-brand { margin-bottom:18px; }
+    .footer-brand .brand-text { color:#fff; }
+    .footer-desc { font-size:0.88rem; line-height:1.8; color:rgba(255,255,255,0.6); max-width:280px; margin-bottom:22px; }
+    .footer-social a {
+      width:36px; height:36px; background:rgba(255,255,255,0.08); border-radius:8px;
+      display:inline-flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.7);
+      font-size:0.85rem; transition:var(--transition); text-decoration:none; margin-right:8px;
+    }
+    .footer-social a:hover { background:var(--green); color:#fff; transform:translateY(-2px); }
+    .footer-heading { font-size:0.75rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--orange-light); margin-bottom:18px; }
+    .footer-links { list-style:none; padding:0; }
+    .footer-links li { margin-bottom:10px; }
+    .footer-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.88rem; transition:var(--transition); display:flex; align-items:center; gap:8px; }
+    .footer-links a:hover { color:var(--green-light); padding-left:4px; }
+    .footer-links a::before { content:'›'; color:var(--green); opacity:0.7; font-size:1rem; }
+    .newsletter-input-wrap { display:flex; gap:0; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; overflow:hidden; }
+    .newsletter-input { background:transparent; border:none; color:#fff; padding:12px 16px; font-size:0.88rem; flex:1; }
+    .newsletter-input::placeholder { color:rgba(255,255,255,0.4); }
+    .newsletter-input:focus { outline:none; }
+    .newsletter-btn { background:var(--green); color:#fff; border:none; padding:10px 18px; font-size:0.82rem; font-weight:700; cursor:pointer; transition:var(--transition); }
+    .newsletter-btn:hover { background:var(--green-light); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding:20px 0; text-align:center; font-size:0.82rem; color:rgba(255,255,255,0.4); }
+    .footer-bottom a { color:var(--orange-light); text-decoration:none; }
+
+    /* ─── LIGHTBOX ────────────────────────────────── */
+    .lightbox-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; display:none; align-items:center; justify-content:center; }
+    .lightbox-overlay.active { display:flex; }
+    .lightbox-img { max-width:90vw; max-height:90vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+    .lightbox-close { position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.1); border:none; color:#fff; width:44px; height:44px; border-radius:50%; font-size:1.2rem; cursor:pointer; transition:var(--transition); }
+    .lightbox-close:hover { background:var(--orange); }
+
+    /* ─── SCROLL TO TOP ───────────────────────────── */
+    #scrollTop {
+      position:fixed; bottom:28px; right:28px; z-index:999;
+      width:44px; height:44px; background:linear-gradient(135deg,var(--green),var(--green-light));
+      color:#fff; border:none; border-radius:50%; font-size:1rem;
+      cursor:pointer; box-shadow:0 4px 20px rgba(76,175,80,0.4); transition:var(--transition);
+      display:none; align-items:center; justify-content:center;
+    }
+    #scrollTop.visible { display:flex; }
+    #scrollTop:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(76,175,80,0.5); }
+
+    /* ─── ANIMATE ON SCROLL ───────────────────────── */
+    .aos { opacity:0; transform:translateY(30px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .aos.fade-left { transform:translateX(-30px); }
+    .aos.fade-right { transform:translateX(30px); }
+    .aos.visible { opacity:1; transform:translate(0,0); }
+    .aos-delay-1 { transition-delay:0.1s; }
+    .aos-delay-2 { transition-delay:0.2s; }
+    .aos-delay-3 { transition-delay:0.3s; }
+    .aos-delay-4 { transition-delay:0.4s; }
+    .aos-delay-5 { transition-delay:0.5s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media(max-width:991px) {
+      .impact-grid { grid-template-columns:1fr; }
+      .impact-card { min-height:280px; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(5,160px); }
+      .g-wide { grid-column:span 1; }
+      .donate-left { padding:36px 30px; }
+      .donate-right { padding:36px 28px; }
+      .stat-divider { display:none; }
+      .hero-stats { gap:24px; }
+    }
+    @media(max-width:767px) {
+      .section-pad { padding:60px 0; }
+      .hero-stats { gap:20px; flex-wrap:wrap; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); grid-template-rows:auto; gap:8px; }
+      .g-tall { grid-row:span 1; }
+      .gallery-item { height:140px; }
+      .amount-grid { grid-template-columns:repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════ -->
+<nav id="navbar" class="navbar navbar-expand-lg py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <div class="brand-icon">SM</div>
+      <div class="brand-text">Smart Management<span>NGO Foundation</span></div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <div class="hamburger"><span></span><span></span><span></span></div>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center gap-1 me-3">
+        <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#volunteer-cta">Volunteers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#donate" class="btn-donate-nav nav-link">Donate Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="hero-content">
+          <div class="hero-eyebrow"><i class="fas fa-leaf"></i> Making a Difference Since 2010</div>
+          <h1 class="hero-title">Empowering Communities Through <span class="accent">Smart Management</span></h1>
+          <p class="hero-subtitle">Together we create opportunities, improve lives, and build a sustainable future for every community we serve.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#donate" class="btn-hero-primary"><i class="fas fa-heart"></i> Donate Now</a>
+            <a href="#volunteer-cta" class="btn-hero-outline"><i class="fas fa-hands-helping"></i> Become a Volunteer</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num">10K+</div>
+              <div class="hero-stat-label">Lives Impacted</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">500+</div>
+              <div class="hero-stat-label">Volunteers</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">50+</div>
+              <div class="hero-stat-label">Active Projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><div class="scroll-dot"></div></div>
+</section>
+
+<!-- ═══ IMPACT CARDS ══════════════════════════════════ -->
+<section id="impact">
+  <div class="impact-grid">
+    <div class="impact-card" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80&auto=format&fit=crop')">
+      <div class="impact-card-body">
+        <span class="impact-badge">Education</span>
+        <h3 class="impact-card-title">Education Support</h3>
+        <p class="impact-card-text">We bridge the education gap by providing resources, scholarships, and learning centers in underserved communities.</p>
+        <a href="#programs" class="impact-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="impact-card" style="background-image:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80&auto=format&fit=crop')">
+      <div class="impact-card-body">
+        <span class="impact-badge" style="background:var(--green)">Healthcare</span>
+        <h3 class="impact-card-title">Healthcare Programs</h3>
+        <p class="impact-card-text">Our mobile health clinics and medical camps deliver essential healthcare services to remote and underserved areas.</p>
+        <a href="#programs" class="impact-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="impact-card" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop')">
+      <div class="impact-card-body">
+        <span class="impact-badge" style="background:#1565C0">Community</span>
+        <h3 class="impact-card-title">Community Development</h3>
+        <p class="impact-card-text">We strengthen communities through skill training, infrastructure support, and sustainable development programs.</p>
+        <a href="#programs" class="impact-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ══════════════════════════════════════════ -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 aos fade-left">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=85&auto=format&fit=crop" alt="NGO team working with community" loading="lazy"/>
+          <div class="about-badge">
+            <div class="about-badge-icon"><i class="fas fa-award"></i></div>
+            <div class="about-badge-text"><strong>15+ Years</strong><span>of Community Service</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 aos fade-right">
+        <span class="section-eyebrow">Who We Are</span>
+        <h2 class="section-title">Dedicated to <span class="g">Building Better</span> Communities</h2>
+        <div class="divider-line"></div>
+        <p class="section-lead mb-4">Smart Management NGO is a registered non-profit organization working to uplift communities through evidence-based programs in education, healthcare, women's empowerment, environmental sustainability, and social welfare.</p>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i><span><strong>Education:</strong> Scholarship programs, learning centers, and digital literacy for 3,000+ children annually.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Healthcare:</strong> Free medical camps, mental health support, and maternal care services in 20+ villages.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Women's Empowerment:</strong> Skill development, microfinance, and leadership training for 1,200+ women.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Environment:</strong> Tree plantation drives, clean energy, and waste management awareness campaigns.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Social Welfare:</strong> Food distribution, disaster relief, and elder care programs year-round.</span></li>
+        </ul>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+          <a href="#programs" class="btn-learn" style="padding:10px 24px;font-size:0.92rem;">Our Programs <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn-learn" style="padding:10px 24px;font-size:0.92rem;border-color:var(--orange);color:var(--orange);">Get in Touch <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMS ═══════════════════════════════════════ -->
+<section id="programs" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 aos">
+      <span class="section-eyebrow">What We Do</span>
+      <h2 class="section-title">Our <span class="g">Core Programs</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-lead mx-auto">Six flagship programs designed to create lasting, measurable change in the communities we serve.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 aos aos-delay-1">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80&auto=format&fit=crop" alt="Education Support" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Education</span>
+            <h3 class="program-title">Education Support</h3>
+            <p class="program-text">From primary schools to digital classrooms, we ensure no child is left behind due to financial barriers or lack of resources.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-2">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=600&q=80&auto=format&fit=crop" alt="Women Empowerment" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Empowerment</span>
+            <h3 class="program-title">Women's Empowerment</h3>
+            <p class="program-text">Equipping women with skills, resources, and confidence to lead sustainable livelihoods and stronger families.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-3">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&auto=format&fit=crop" alt="Youth Development" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Youth</span>
+            <h3 class="program-title">Youth Development</h3>
+            <p class="program-text">Sports, arts, vocational training and mentorship programs that channel young energy into positive futures.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-1">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80&auto=format&fit=crop" alt="Healthcare Services" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Healthcare</span>
+            <h3 class="program-title">Healthcare Services</h3>
+            <p class="program-text">Mobile clinics, preventive care, nutrition programs and mental health support reaching the most vulnerable populations.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-2">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=600&q=80&auto=format&fit=crop" alt="Environmental Awareness" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Environment</span>
+            <h3 class="program-title">Environmental Awareness</h3>
+            <p class="program-text">Tree plantation, clean energy adoption, waste management, and eco-education driving greener communities.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-3">
+        <div class="program-card">
+          <div class="program-img-wrap">
+            <img class="program-img" src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=80&auto=format&fit=crop" alt="Disaster Relief" loading="lazy"/>
+          </div>
+          <div class="program-body">
+            <span class="program-tag">Relief</span>
+            <h3 class="program-title">Disaster Relief</h3>
+            <p class="program-text">Rapid emergency response, food and shelter, rehabilitation and rebuilding programs for disaster-affected families.</p>
+            <a href="#" class="btn-learn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATISTICS ═════════════════════════════════════ -->
+<section id="stats">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row text-center g-0">
+      <div class="col-6 col-lg-3 aos aos-delay-1">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="10000">0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">Lives Impacted</div>
+        </div>
+      </div>
+      <div class="col-lg-auto d-none d-lg-flex align-items-center"><div class="stat-divider"></div></div>
+      <div class="col-6 col-lg-3 aos aos-delay-2">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">Volunteers</div>
+        </div>
+      </div>
+      <div class="col-lg-auto d-none d-lg-flex align-items-center"><div class="stat-divider"></div></div>
+      <div class="col-6 col-lg-3 aos aos-delay-3">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="50">0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+      </div>
+      <div class="col-lg-auto d-none d-lg-flex align-items-center"><div class="stat-divider"></div></div>
+      <div class="col-6 col-lg-3 aos aos-delay-4">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="20">0</span><span class="stat-plus">+</span></div>
+          <div class="stat-label">Communities Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOLUNTEER CTA ══════════════════════════════════ -->
+<section id="volunteer-cta">
+  <div class="container">
+    <div class="vol-content aos">
+      <span class="vol-eyebrow"><i class="fas fa-hands-helping me-2"></i>Join Our Team</span>
+      <h2 class="vol-title">Become a Volunteer</h2>
+      <p class="vol-subtitle">Your time and skills can transform lives. Join hundreds of passionate volunteers who are creating meaningful change in communities across India.</p>
+      <a href="#contact" class="btn-join"><i class="fas fa-user-plus"></i> Join Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══════════════════════════════════════ -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 aos">
+      <span class="section-eyebrow">Our Work on the Ground</span>
+      <h2 class="section-title">Recent <span class="g">Projects</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-lead mx-auto">Real stories of real impact — a glimpse into the projects making a difference right now.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 aos aos-delay-1">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80&auto=format&fit=crop" alt="Food Distribution" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Welfare</span>
+            <h3 class="project-name">Food Distribution Drive</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-2">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80&auto=format&fit=crop" alt="Medical Camp" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Healthcare</span>
+            <h3 class="project-name">Free Medical Camp</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-3">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80&auto=format&fit=crop" alt="Tree Plantation" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Environment</span>
+            <h3 class="project-name">Tree Plantation Drive</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-1">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80&auto=format&fit=crop" alt="Skill Workshop" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Empowerment</span>
+            <h3 class="project-name">Skill Development Workshop</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-2">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80&auto=format&fit=crop" alt="Educational Outreach" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Education</span>
+            <h3 class="project-name">Educational Outreach Program</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 aos aos-delay-3">
+        <div class="project-card">
+          <div class="project-img-wrap">
+            <img class="project-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&auto=format&fit=crop" alt="Community Development" loading="lazy"/>
+          </div>
+          <div class="project-overlay">
+            <span class="project-cat">Community</span>
+            <h3 class="project-name">Community Development Program</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ════════════════════════════════════════ -->
+<section id="gallery" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 aos">
+      <span class="section-eyebrow">Moments of Impact</span>
+      <h2 class="section-title">Photo <span class="g">Gallery</span></h2>
+      <div class="divider-line center"></div>
+    </div>
+    <div class="gallery-grid aos">
+      <div class="gallery-item g-tall">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80&auto=format&fit=crop" alt="Community volunteers" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=500&q=80&auto=format&fit=crop" alt="Volunteers working" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=80&auto=format&fit=crop" alt="Women empowerment" loading="lazy"/>
+      </div>
+      <div class="gallery-item g-wide">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80&auto=format&fit=crop" alt="Tree plantation" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&q=80&auto=format&fit=crop" alt="Education program" loading="lazy"/>
+      </div>
+      <div class="gallery-item g-tall">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80&auto=format&fit=crop" alt="Healthcare" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80&auto=format&fit=crop" alt="Children education" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=500&q=80&auto=format&fit=crop" alt="Disaster relief" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80&auto=format&fit=crop" alt="Community" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=80&auto=format&fit=crop" alt="Skill development" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══════════════════════════════════ -->
+<section id="testimonials" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 aos">
+      <span class="section-eyebrow">Voices of Change</span>
+      <h2 class="section-title">Stories That <span class="g">Inspire</span></h2>
+      <div class="divider-line center"></div>
+    </div>
+    <div id="testiSlider">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 aos aos-delay-1 testi-slide">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Smart Management NGO changed my daughter's life. The scholarship program gave her access to quality education — something we could never have afforded. Today she is preparing for her 12th board exams with full confidence.</p>
+            <div class="testi-author">
+              <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop&face" alt="Meena Sharma"/>
+              <div>
+                <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div class="testi-name">Meena Sharma</div>
+                <div class="testi-role">Beneficiary, Lucknow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 aos aos-delay-2 testi-slide">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Volunteering with Smart Management NGO has been the most fulfilling experience of my life. The team's dedication and the impact we create together is unmatched. Every weekend feels truly purposeful.</p>
+            <div class="testi-author">
+              <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&face" alt="Rahul Verma"/>
+              <div>
+                <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <div class="testi-name">Rahul Verma</div>
+                <div class="testi-role">Volunteer, Delhi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 aos aos-delay-3 testi-slide">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">The women's skill development program gave me the confidence and tools to start my own small tailoring business. I now earn independently and support my three children. This NGO gave us real hope.</p>
+            <div class="testi-author">
+              <img class="testi-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80&auto=format&fit=crop&face" alt="Priya Nair"/>
+              <div>
+                <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <div class="testi-name">Priya Nair</div>
+                <div class="testi-role">Beneficiary, Varanasi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-dot active" aria-label="Slide 1"></button>
+      <button class="testi-dot" aria-label="Slide 2"></button>
+      <button class="testi-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DONATION ═══════════════════════════════════════ -->
+<section id="donate" class="section-pad" style="background:var(--light)">
+  <div class="container">
+    <div class="donate-wrap">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <div class="donate-left">
+            <span class="section-eyebrow" style="color:#A5D6A7">Make a Difference</span>
+            <h2 class="donate-title">Your Donation Changes Lives</h2>
+            <p class="donate-text">Every rupee you donate goes directly to programs that create real, lasting impact in the lives of children, women, and families in need. Your generosity is the backbone of our mission.</p>
+            <div class="donate-trust mb-3"><i class="fas fa-shield-alt"></i><span>100% secure & transparent donation process</span></div>
+            <div class="donate-trust mb-3"><i class="fas fa-receipt"></i><span>80G tax exemption available for all donations</span></div>
+            <div class="donate-trust"><i class="fas fa-heart"></i><span>₹500 feeds a family for a week</span></div>
+            <div class="mt-4 pt-2">
+              <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=80&auto=format&fit=crop" alt="Impact" style="width:100%;border-radius:12px;opacity:0.85;" loading="lazy"/>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="donate-right">
+            <h4>Choose Your Donation Amount</h4>
+            <div class="amount-grid">
+              <button class="amount-btn selected" onclick="selectAmount(this,'500')">₹500</button>
+              <button class="amount-btn" onclick="selectAmount(this,'1000')">₹1,000</button>
+              <button class="amount-btn" onclick="selectAmount(this,'5000')">₹5,000</button>
+            </div>
+            <input type="number" id="customAmount" class="custom-amount" placeholder="Or enter custom amount (₹)" min="1"/>
+            <div class="form-field">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name"/>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-field">
+                  <label>Email Address</label>
+                  <input type="email" placeholder="your@email.com"/>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-field">
+                  <label>Phone Number</label>
+                  <input type="tel" placeholder="+91 00000 00000"/>
+                </div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Donate To (Program)</label>
+              <select>
+                <option value="">General Fund — Where Most Needed</option>
+                <option>Education Support</option>
+                <option>Healthcare Programs</option>
+                <option>Women's Empowerment</option>
+                <option>Environmental Awareness</option>
+                <option>Disaster Relief</option>
+              </select>
+            </div>
+            <button class="btn-donate-main" onclick="handleDonate()"><i class="fas fa-heart"></i> Donate Now — Make an Impact</button>
+            <p class="secure-note"><i class="fas fa-lock"></i> Secured by SSL · 80G Tax Receipt · No Hidden Fees</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5 aos">
+      <span class="section-eyebrow">Get in Touch</span>
+      <h2 class="section-title">Contact <span class="g">Us</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-lead mx-auto">Have questions, want to partner, or volunteer? We'd love to hear from you.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 aos fade-left">
+        <div class="contact-info-card">
+          <h3>Reach Out to Us</h3>
+          <p>We're available Monday–Saturday, 9 AM to 6 PM. Our team typically responds within 24 hours.</p>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-item-text"><strong>Address</strong><span>12, Civil Lines, Lucknow, Uttar Pradesh – 226001</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-item-text"><strong>Phone</strong><span>+91 98765 43210</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-text"><strong>Email</strong><span>info@smartmanagementngo.org</span></div>
+          </div>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8 aos fade-right">
+        <div class="contact-form-card">
+          <h3>Send Us a Message</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-field"><label>Full Name *</label><input type="text" placeholder="Your full name" required/></div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-field"><label>Email Address *</label><input type="email" placeholder="your@email.com" required/></div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+91 00000 00000"/></div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-field">
+                <label>Subject *</label>
+                <select required>
+                  <option value="">Select subject</option>
+                  <option>General Inquiry</option>
+                  <option>Volunteer Application</option>
+                  <option>Donation Query</option>
+                  <option>Partnership / CSR</option>
+                  <option>Media / Press</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-field"><label>Your Message *</label><textarea placeholder="How can we help you? Tell us about your interest or inquiry..." required></textarea></div>
+            </div>
+            <div class="col-12">
+              <button class="btn-send" onclick="handleContact(event)"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </div>
+          </div>
+          <div class="map-wrap mt-3">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.5!2d80.9462!3d26.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Smart Management NGO Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <a class="navbar-brand" href="#">
+              <div class="brand-icon">SM</div>
+              <div class="brand-text" style="color:#fff">Smart Management<span>NGO Foundation</span></div>
+            </a>
+          </div>
+          <p class="footer-desc">Empowering communities through sustainable programs in education, healthcare, and social welfare across India since 2010.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <p class="footer-heading">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#donate">Donate</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <p class="footer-heading">Programs</p>
+          <ul class="footer-links">
+            <li><a href="#programs">Education</a></li>
+            <li><a href="#programs">Healthcare</a></li>
+            <li><a href="#programs">Women's Empowerment</a></li>
+            <li><a href="#programs">Youth Development</a></li>
+            <li><a href="#programs">Environment</a></li>
+            <li><a href="#programs">Disaster Relief</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <p class="footer-heading">Newsletter</p>
+          <p style="font-size:0.86rem;color:rgba(255,255,255,0.55);margin-bottom:16px;">Stay updated with our latest programs, impact stories, and volunteer opportunities.</p>
+          <div class="newsletter-input-wrap">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address"/>
+            <button class="newsletter-btn" onclick="handleNewsletter()">Subscribe</button>
+          </div>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:10px;"><i class="fas fa-shield-alt me-1"></i>No spam. Unsubscribe anytime.</p>
+          <div class="mt-4 p-3 rounded" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
+            <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:6px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;">Registered NGO</p>
+            <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0;">FCRA Registered · 80G Approved<br/>NITI Aayog Certified · ISO 9001:2015</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 Smart Management NGO Foundation. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ LIGHTBOX ═══════════════════════════════════════ -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><i class="fas fa-times"></i></button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery image"/>
+</div>
+
+<!-- ═══ SCROLL TOP ═════════════════════════════════════ -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Toast -->
+<div id="toast" style="position:fixed;bottom:28px;left:28px;background:var(--green);color:#fff;padding:14px 22px;border-radius:12px;font-size:0.9rem;font-weight:600;box-shadow:0 6px 25px rgba(0,0,0,0.2);z-index:9998;display:none;align-items:center;gap:10px;">
+  <i class="fas fa-check-circle"></i><span id="toastMsg"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    const scrollTopBtn = document.getElementById('scrollTop');
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // ── Animate on scroll
+  const aosEls = document.querySelectorAll('.aos');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  aosEls.forEach(el => observer.observe(el));
+
+  // ── Counter animation
+  let countersStarted = false;
+  function startCounters() {
+    if(countersStarted) return;
+    const statsSection = document.getElementById('stats');
+    const rect = statsSection.getBoundingClientRect();
+    if(rect.top < window.innerHeight * 0.85) {
+      countersStarted = true;
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = +el.dataset.target;
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if(current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+          else { el.textContent = Math.floor(current).toLocaleString(); }
+        }, 16);
+      });
+    }
+  }
+  window.addEventListener('scroll', startCounters);
+  startCounters();
+
+  // ── Gallery lightbox
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => {
+      document.getElementById('lightboxImg').src = img.src.replace('w=500','w=1200').replace('w=600','w=1200');
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+  // ── Donation amount selector
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('customAmount').value = '';
+  }
+
+  // ── Toast helper
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.style.display = 'flex';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  // ── Donate handler
+  function handleDonate() {
+    const selected = document.querySelector('.amount-btn.selected');
+    const custom = document.getElementById('customAmount').value;
+    const amount = custom || (selected ? selected.textContent : '₹500');
+    showToast('Thank you! Redirecting to payment for ' + amount + ' donation… 💚');
+  }
+
+  // ── Contact handler
+  function handleContact(e) {
+    e.preventDefault();
+    showToast('Message sent! We\'ll get back to you within 24 hours. 🙏');
+  }
+
+  // ── Newsletter
+  function handleNewsletter() {
+    showToast('You\'re subscribed! Welcome to our community. 🌱');
+  }
+
+  // ── Smooth nav link active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id'); });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
